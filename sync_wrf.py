@@ -4,8 +4,8 @@
 Sincroniza resultados WRF (D:\\dados_wrf\\Resultados_WRF_YYYYMMDD) com o
 repositório GitHub Pages (https://rafaelcabralcruz.github.io/WRF/).
 
-v2: espelha APENAS a rodada mais recente (apaga arquivos de rodadas antigas),
-    gera index.html e faz push.
+v3: espelha APENAS a rodada mais recente, gera index.html, 
+    evita falhas de commit no git e força atualização de cache do navegador.
 
 Uso:  python sync_wrf.py
 """
@@ -78,6 +78,9 @@ def gerar_index(repo: Path, rodada: Path) -> None:
         if m:
             mapas.setdefault(m.group(1), []).append(f.name)
 
+    # Timestamp para evitar cache do navegador (cache busting)
+    ts = int(datetime.now().timestamp())
+
     h = ["<!DOCTYPE html>", '<html lang="pt-BR">', "<head>",
          '  <meta charset="UTF-8">',
          "  <title>Previsões WRF — CPTEC/INPE</title>",
@@ -100,7 +103,8 @@ def gerar_index(repo: Path, rodada: Path) -> None:
             h.append(f"  <h2>{cidade.replace('_', ' ')}</h2>")
             for v in VARIAVEIS_CIDADE:
                 if v in vars_:
-                    h.append(f'  <a href="{vars_[v]}">{ROTULOS_CIDADE[v]}</a>')
+                    # Adiciona ?v=timestamp nos links para forçar atualização
+                    h.append(f'  <a href="{vars_[v]}?v={ts}">{ROTULOS_CIDADE[v]}</a>')
 
     if mapas:
         h.append("  <h2>🗺️ Mapas do estado do RS</h2>")
@@ -111,19 +115,21 @@ def gerar_index(repo: Path, rodada: Path) -> None:
             h.append("  <table><tr>" +
                      "".join(f"<th>{rotulo_data(n)}</th>" for n in mapas[var]) +
                      "</tr><tr>" +
-                     "".join(f'<td><a href="mapas/{n}">abrir</a></td>' for n in mapas[var]) +
+                     # Adiciona ?v=timestamp nos mapas também
+                     "".join(f'<td><a href="mapas/{n}?v={ts}">abrir</a></td>' for n in mapas[var]) +
                      "</tr></table>")
 
     h += ["</body>", "</html>", ""]
     (repo / "index.html").write_text("\n".join(h), encoding="utf-8")
 
 
-def git(repo: Path, *args) -> str:
+def git(repo: Path, *args, check=True) -> subprocess.CompletedProcess:
+    """Executa um comando git e retorna o resultado."""
     r = subprocess.run(["git", "-C", str(repo), *args],
                        capture_output=True, text=True)
-    if r.returncode != 0:
+    if check and r.returncode != 0:
         raise SystemExit(f"ERRO no git {' '.join(args)}:\n{r.stderr}")
-    return r.stdout
+    return r
 
 
 def main() -> None:
@@ -132,8 +138,10 @@ def main() -> None:
 
     graficos = rodada / "Graficos_Plotly" / "HTML"
     mapas_src = rodada / "Mapas_Plotly" / "HTML"
+    
     n1 = espelhar(graficos, REPO)
     n2 = espelhar(mapas_src, REPO / "mapas")
+    
     print(f"Gráficos copiados: {len(n1)} | Mapas copiados: {len(n2)}")
     if n2:
         datas = sorted({rotulo_data(f.name) for f in n2})
@@ -141,17 +149,40 @@ def main() -> None:
 
     gerar_index(REPO, rodada)
 
-    git(REPO, "add", "-A")
-    status = git(REPO, "status", "--porcelain").strip()
-    if not status:
-        print("Nada mudou — o conteúdo da nova rodada é idêntico ao do repositório.")
-        print("Verifique se os scripts de plotagem geraram arquivos com as datas novas.")
-        return
-    print("Alterações detectadas:\n" + status)
-    git(REPO, "commit", "-m", f"sync {rodada.name} ({datetime.now():%Y-%m-%d %H:%M})")
-    git(REPO, "push", REMOTE, BRANCH)
-    print("Enviado ao GitHub — site atualiza em ~1 minuto.")
+    # Garante que o git está configurado (evita erro se for um repo novo)
+    git(REPO, "config", "user.name", check=False)
+    git(REPO, "config", "user.email", check=False)
 
+    git(REPO, "add", "-A")
+    
+    # Verifica se há algo para commitar de forma segura
+    status = git(REPO, "status", "--porcelain").stdout.strip()
+    
+    if not status:
+        print("Nenhuma alteração detectada nos arquivos (talvez já estejam sincronizados).")
+        return
+
+    print(f"Alterações detectadas em {len(status.splitlines())} arquivos. Realizando commit...")
+    
+    # Tenta commitar
+    commit_res = git(REPO, "commit", "-m", f"sync {rodada.name} ({datetime.now():%Y-%m-%d %H:%M})", check=False)
+    
+    if commit_res.returncode != 0:
+        if "nothing to commit" in commit_res.stdout or "nothing to commit" in commit_res.stderr:
+            print("Nada novo para commitar.")
+            return
+        else:
+            raise SystemExit(f"Erro no commit:\n{commit_res.stderr}")
+
+    # Faz o push
+    print("Enviando para o GitHub...")
+    push_res = git(REPO, "push", REMOTE, BRANCH, check=False)
+    
+    if push_res.returncode != 0:
+        raise SystemExit(f"Erro no push:\n{push_res.stderr}")
+        
+    print("✅ Enviado ao GitHub com sucesso! O site atualizará em ~1 a 2 minutos.")
+    print("Dica: Se o navegador ainda mostrar a versão antiga, aperte Ctrl+F5.")
 
 if __name__ == "__main__":
     main()

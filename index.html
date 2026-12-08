@@ -12,277 +12,66 @@
     table { border-collapse: collapse; margin-top: 10px; }
     td, th { border: 1px solid #ddd; padding: 6px 14px; text-align: center; }
     th { background: #f2f6fc; }
-    .risco-container { margin-top: 20px; padding: 15px; background: #fafafa; border: 1px solid #ddd; border-radius: 8px; }
-    .risco-select { padding: 8px; font-size: 16px; margin-bottom: 10px; width: 100%; max-width: 400px; }
-    .img-risco { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 4px; display: block; margin-top: 10px; }
-    .badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; margin: 2px; }
   </style>
 </head>
 <body>
   <h1>WRF — CPTEC/INPE</h1>
-  <p>Previsão de 7 dias para o Rio Grande do Sul. Rodada de 07/12/2026. Escolha a cidade e a variável:</p>
-  <h2>⚠️ Risco de Eventos Convectivos (Série Horária)</h2>
-  <p>Mapas baseados nos limiares calibrados para eventos severos no RS:</p>
-  <div>
-    <span class="badge">CAPE Severo: 1500 J/kg</span>
-    <span class="badge">Shear Severo: 15 m/s</span>
-    <span class="badge">DCAPE Micro: 800 J/kg</span>
-    <span class="badge">Gust Micro: 20 m/s</span>
-    <span class="badge">STP Tornado: 0.5</span>
-    <span class="badge">SRH Tornado: 30 m²/s²</span>
-    <span class="badge">LCL Tornado: 1200 m</span>
-    <span class="badge">CAPE Tornado: 800 J/kg</span>
-    <span class="badge">Score Tornado: 2</span>
-  </div>
-  <div class="risco-container">
-    <label for="risco-select"><strong>Selecione o passo de previsão:</strong></label><br>
-    <select id="risco-select" class="risco-select" onchange="mudarMapa()">
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120700_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120700 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120701_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120701 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120702_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120702 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120703_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120703 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120704_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120704 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120705_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120705 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120706_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120706 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120707_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120707 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120708_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120708 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120709_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120709 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120710_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120710 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120711_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120711 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120712_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120712 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120713_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120713 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120714_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120714 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120715_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120715 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120716_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120716 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120717_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120717 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120718_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120718 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120719_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120719 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120720_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120720 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120721_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120721 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120722_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120722 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120723_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120723 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120800_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120800 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120801_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120801 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120802_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120802 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120803_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120803 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120804_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120804 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120805_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120805 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120806_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120806 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120807_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120807 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120808_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120808 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120809_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120809 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120810_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120810 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120811_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120811 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120812_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120812 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120813_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120813 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120814_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120814 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120815_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120815 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120816_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120816 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120817_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120817 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120818_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120818 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120819_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120819 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120820_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120820 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120821_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120821 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120822_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120822 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120823_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120823 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120900_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120900 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120901_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120901 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120902_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120902 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120903_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120903 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120904_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120904 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120905_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120905 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120906_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120906 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120907_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120907 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120908_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120908 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120909_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120909 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120910_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120910 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120911_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120911 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120912_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120912 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120913_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120913 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120914_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120914 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120915_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120915 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120916_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120916 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120917_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120917 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120918_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120918 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120919_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120919 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120920_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120920 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120921_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120921 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120922_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120922 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026120923_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026120923 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121000_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121000 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121001_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121001 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121002_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121002 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121003_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121003 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121004_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121004 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121005_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121005 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121006_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121006 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121007_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121007 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121008_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121008 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121009_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121009 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121010_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121010 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121011_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121011 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121012_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121012 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121013_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121013 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121014_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121014 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121015_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121015 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121016_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121016 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121017_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121017 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121018_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121018 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121019_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121019 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121020_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121020 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121021_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121021 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121022_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121022 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121023_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121023 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121100_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121100 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121101_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121101 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121102_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121102 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121103_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121103 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121104_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121104 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121105_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121105 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121106_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121106 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121107_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121107 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121108_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121108 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121109_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121109 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121110_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121110 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121111_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121111 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121112_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121112 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121113_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121113 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121114_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121114 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121115_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121115 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121116_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121116 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121117_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121117 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121118_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121118 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121119_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121119 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121120_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121120 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121121_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121121 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121122_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121122 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121123_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121123 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121200_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121200 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121201_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121201 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121202_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121202 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121203_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121203 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121204_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121204 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121205_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121205 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121206_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121206 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121207_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121207 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121208_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121208 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121209_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121209 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121210_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121210 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121211_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121211 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121212_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121212 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121213_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121213 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121214_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121214 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121215_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121215 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121216_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121216 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121217_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121217 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121218_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121218 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121219_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121219 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121220_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121220 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121221_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121221 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121222_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121222 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121223_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121223 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121300_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121300 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121301_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121301 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121302_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121302 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121303_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121303 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121304_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121304 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121305_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121305 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121306_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121306 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121307_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121307 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121308_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121308 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121309_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121309 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121310_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121310 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121311_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121311 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121312_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121312 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121313_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121313 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121314_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121314 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121315_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121315 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121316_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121316 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121317_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121317 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121318_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121318 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121319_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121319 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121320_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121320 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121321_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121321 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121322_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121322 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121323_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121323 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121400_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121400 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121401_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121401 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121402_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121402 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121403_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121403 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121404_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121404 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121405_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121405 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121406_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121406 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121407_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121407 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121408_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121408 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121409_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121409 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121410_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121410 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121411_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121411 Risco</option>
-      <option value="risco/WRF_cpt_07KM_2026120700_2026121412_risco.png?v=1796675656">Wrf Cpt 07Km 2026120700 2026121412 Risco</option>
-    </select>
-    <img id="risco-img" src="risco/WRF_cpt_07KM_2026120700_2026120700_risco.png?v=1796675656" class="img-risco" alt="Mapa de Risco" loading="lazy">
-  </div>
-  <script>
-    function mudarMapa() {
-        var select = document.getElementById("risco-select");
-        var img = document.getElementById("risco-img");
-        img.src = select.value;
-    }
-  </script>
+  <p>Previsão de 7 dias para o Rio Grande do Sul. Rodada de 08/12/2026. Escolha a cidade e a variável:</p>
   <h2>📍 Previsão por município</h2>
   <h2>Alegrete</h2>
-  <a href="Alegrete_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Alegrete_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Alegrete_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Alegrete_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Alegrete_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Alegrete_vento.html?v=1796761854">💨 Vento</a>
   <h2>Bage</h2>
-  <a href="Bage_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Bage_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Bage_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Bage_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Bage_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Bage_vento.html?v=1796761854">💨 Vento</a>
   <h2>Cacapava do Sul</h2>
-  <a href="Cacapava_do_Sul_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Cacapava_do_Sul_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Cacapava_do_Sul_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Cacapava_do_Sul_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Cacapava_do_Sul_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Cacapava_do_Sul_vento.html?v=1796761854">💨 Vento</a>
   <h2>Dom Pedrito</h2>
-  <a href="Dom_Pedrito_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Dom_Pedrito_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Dom_Pedrito_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Dom_Pedrito_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Dom_Pedrito_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Dom_Pedrito_vento.html?v=1796761854">💨 Vento</a>
   <h2>Itaqui</h2>
-  <a href="Itaqui_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Itaqui_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Itaqui_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Itaqui_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Itaqui_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Itaqui_vento.html?v=1796761854">💨 Vento</a>
   <h2>Jaguarao</h2>
-  <a href="Jaguarao_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Jaguarao_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Jaguarao_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Jaguarao_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Jaguarao_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Jaguarao_vento.html?v=1796761854">💨 Vento</a>
   <h2>Porto Alegre</h2>
-  <a href="Porto_Alegre_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Porto_Alegre_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Porto_Alegre_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Porto_Alegre_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Porto_Alegre_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Porto_Alegre_vento.html?v=1796761854">💨 Vento</a>
   <h2>Sant Ana do Livramento</h2>
-  <a href="Sant_Ana_do_Livramento_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Sant_Ana_do_Livramento_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Sant_Ana_do_Livramento_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Sant_Ana_do_Livramento_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Sant_Ana_do_Livramento_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Sant_Ana_do_Livramento_vento.html?v=1796761854">💨 Vento</a>
   <h2>Sao Borja</h2>
-  <a href="Sao_Borja_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Sao_Borja_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Sao_Borja_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Sao_Borja_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Sao_Borja_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Sao_Borja_vento.html?v=1796761854">💨 Vento</a>
   <h2>Sao Gabriel</h2>
-  <a href="Sao_Gabriel_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Sao_Gabriel_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Sao_Gabriel_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Sao_Gabriel_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Sao_Gabriel_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Sao_Gabriel_vento.html?v=1796761854">💨 Vento</a>
   <h2>Uruguaiana</h2>
-  <a href="Uruguaiana_precip.html?v=1796675656">🌧️ Precipitação</a>
-  <a href="Uruguaiana_temp.html?v=1796675656">🌡️ Temperatura</a>
-  <a href="Uruguaiana_vento.html?v=1796675656">💨 Vento</a>
+  <a href="Uruguaiana_precip.html?v=1796761854">🌧️ Precipitação</a>
+  <a href="Uruguaiana_temp.html?v=1796761854">🌡️ Temperatura</a>
+  <a href="Uruguaiana_vento.html?v=1796761854">💨 Vento</a>
   <h2>🗺️ Mapas do estado do RS</h2>
   <h2>🌧️ Precipitação</h2>
-  <table><tr><th>07/12/2026</th><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th></tr><tr><td><a href="mapas/Precip_20261207.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261208.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261209.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261210.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261211.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261212.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261213.html?v=1796675656">abrir</a></td><td><a href="mapas/Precip_20261214.html?v=1796675656">abrir</a></td></tr></table>
+  <table><tr><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th><th>15/12/2026</th></tr><tr><td><a href="mapas/Precip_20261208.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261209.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261210.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261211.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261212.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261213.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261214.html?v=1796761854">abrir</a></td><td><a href="mapas/Precip_20261215.html?v=1796761854">abrir</a></td></tr></table>
   <h2>🌡️ Temperatura máxima</h2>
-  <table><tr><th>07/12/2026</th><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th></tr><tr><td><a href="mapas/Tmax_20261207.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261208.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261209.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261210.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261211.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261212.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261213.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmax_20261214.html?v=1796675656">abrir</a></td></tr></table>
+  <table><tr><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th><th>15/12/2026</th></tr><tr><td><a href="mapas/Tmax_20261208.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261209.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261210.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261211.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261212.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261213.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261214.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmax_20261215.html?v=1796761854">abrir</a></td></tr></table>
   <h2>🌡️ Temperatura média</h2>
-  <table><tr><th>07/12/2026</th><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th></tr><tr><td><a href="mapas/Tmean_20261207.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261208.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261209.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261210.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261211.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261212.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261213.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmean_20261214.html?v=1796675656">abrir</a></td></tr></table>
+  <table><tr><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th><th>15/12/2026</th></tr><tr><td><a href="mapas/Tmean_20261208.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261209.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261210.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261211.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261212.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261213.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261214.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmean_20261215.html?v=1796761854">abrir</a></td></tr></table>
   <h2>🌡️ Temperatura mínima</h2>
-  <table><tr><th>07/12/2026</th><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th></tr><tr><td><a href="mapas/Tmin_20261207.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261208.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261209.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261210.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261211.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261212.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261213.html?v=1796675656">abrir</a></td><td><a href="mapas/Tmin_20261214.html?v=1796675656">abrir</a></td></tr></table>
+  <table><tr><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th><th>15/12/2026</th></tr><tr><td><a href="mapas/Tmin_20261208.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261209.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261210.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261211.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261212.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261213.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261214.html?v=1796761854">abrir</a></td><td><a href="mapas/Tmin_20261215.html?v=1796761854">abrir</a></td></tr></table>
   <h2>💨 Vento</h2>
-  <table><tr><th>07/12/2026</th><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th></tr><tr><td><a href="mapas/Wind_20261207.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261208.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261209.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261210.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261211.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261212.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261213.html?v=1796675656">abrir</a></td><td><a href="mapas/Wind_20261214.html?v=1796675656">abrir</a></td></tr></table>
+  <table><tr><th>08/12/2026</th><th>09/12/2026</th><th>10/12/2026</th><th>11/12/2026</th><th>12/12/2026</th><th>13/12/2026</th><th>14/12/2026</th><th>15/12/2026</th></tr><tr><td><a href="mapas/Wind_20261208.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261209.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261210.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261211.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261212.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261213.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261214.html?v=1796761854">abrir</a></td><td><a href="mapas/Wind_20261215.html?v=1796761854">abrir</a></td></tr></table>
 </body>
 </html>

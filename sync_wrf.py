@@ -35,10 +35,11 @@ LIMIARES = {
     "DCAPE Micro": "800 J/kg",
     "Gust Micro": "20 m/s",
     "STP Tornado": "0.5",
-    "SRH Tornado": "30 m²/s²",
+    "SRH Tornado": "15 m²/s²",
     "LCL Tornado": "1200 m",
     "CAPE Tornado": "800 J/kg",
-    "Score Tornado": "2"
+    "Score Tornado": "2",
+    "Risco de tornado": "SRH obrigatório + 1 condição adicional"
 }
 
 def rodada_mais_recente(base: Path) -> Path:

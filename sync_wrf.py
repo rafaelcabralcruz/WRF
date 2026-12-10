@@ -35,7 +35,7 @@ LIMIARES = {
     "DCAPE Micro": "800 J/kg",
     "Gust Micro": "20 m/s",
     "STP Tornado": "0.5",
-    "SRH Tornado": "15 m²/s²",
+    "SRH Tornado": "10 m²/s²",
     "LCL Tornado": "1200 m",
     "CAPE Tornado": "800 J/kg",
     "Score Tornado": "2",

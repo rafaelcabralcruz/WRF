@@ -34,14 +34,17 @@ LIMIARES = {
     "Shear Severo": "15 m/s",
     "DCAPE Micro": "800 J/kg",
     "Gust Micro": "20 m/s",
-    "STP Tornado": "0.5",
-    "SRH Tornado": "10 m²/s²",
+    "STP Tornado": "1.0",
+    "SRH Tornado": "15 m²/s²",
     "LCL Tornado": "1200 m",
     "CAPE Tornado": "800 J/kg",
     "Score Tornado": "2",
-    "Risco de tornado": "SRH obrigatório + 1 condição adicional"
+    "Risco de tornado": (
+        "srh > LIMIARES['tornado_srh_min'] + ("
+        "((stp > LIMIARES['tornado_stp_min']) & (lcl < LIMIARES['tornado_lcl_max'])) | "
+        "((cape > 2000) & (lcl < 1000)))"
+    ),
 }
-
 def rodada_mais_recente(base: Path) -> Path:
     pastas = sorted(p for p in base.glob("Resultados_WRF_*")
                     if re.fullmatch(r"Resultados_WRF_\d{8}", p.name))
